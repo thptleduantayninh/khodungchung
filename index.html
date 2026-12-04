@@ -975,22 +975,6 @@
             }
             return url.replace(/\/view(\?.*)?$/i, "/preview");
         }
-
-        function openPreview(docId) {
-            const doc = allDocuments.find(d => d.id === docId);
-            if (!doc) return;
-
-            document.getElementById("previewTitle").textContent = doc.tenVanBan;
-            document.getElementById("previewOpenDriveBtn").href = doc.linkXem || CONFIG.DRIVE_FOLDER_URL;
-
-            const iframe = document.getElementById("previewIframe");
-            if (doc.blobUrl) {
-                iframe.src = doc.blobUrl;
-            } else {
-                iframe.src = toGoogleDrivePreviewUrl(doc.linkXem);
-            }
-            openModal("previewModal");
-        }
 function openPreview(url, title) {
   if (!url) return;
 
