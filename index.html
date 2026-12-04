@@ -991,7 +991,27 @@
             }
             openModal("previewModal");
         }
+function openPreview(url, title) {
+  if (!url) return;
 
+  // Nếu là link OneDrive / SharePoint -> Mở trực tiếp sang tab mới (tránh bị Microsoft chặn iframe)
+  if (url.includes('sharepoint.com') || url.includes('1drv.ms') || url.includes('onedrive.live.com')) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  // Nếu là link Google Drive -> Chuyển sang dạng /preview để xem ngay trong Modal
+  let previewUrl = url;
+  const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (driveMatch && driveMatch[1]) {
+    previewUrl = `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+  }
+
+  document.getElementById('previewTitle').textContent = title || 'Xem nhanh văn bản';
+  document.getElementById('previewFrame').src = previewUrl;
+  document.getElementById('previewExternalLink').href = url;
+  document.getElementById('previewModal').classList.remove('hidden');
+}
         // ==================== BỘ LỌC & TÌM KIẾM ====================
         function initFilterEvents() {
             document.getElementById("searchInput").addEventListener("input", renderDocuments);
