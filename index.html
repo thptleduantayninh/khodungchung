@@ -1,1302 +1,1147 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kho Văn Bản Dùng Chung | Trường THPT Lê Duẩn - Tây Ninh</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Văn Bản Dùng Chung - Trường THPT Lê Duẩn - Tây Ninh</title>
 
-    <!-- Google Fonts: Be Vietnam Pro -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Font Awesome 6 CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
-                    }
-                }
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef4ff',
+              100: '#d9e6ff',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
             }
+          }
         }
-    </script>
+      }
+    };
+  </script>
 
-    <!-- Custom CSS: Giao diện sáng 3D Claymorphism + Glassmorphism & Mesh Gradient -->
-    <style>
-        body {
-            background-color: #f8fafc;
-            background-image:
-                radial-gradient(at 0% 0%, rgba(191, 219, 254, 0.85) 0px, transparent 52%),
-                radial-gradient(at 100% 0%, rgba(233, 213, 255, 0.72) 0px, transparent 48%),
-                radial-gradient(at 85% 45%, rgba(224, 242, 254, 0.8) 0px, transparent 50%),
-                radial-gradient(at 12% 82%, rgba(237, 233, 254, 0.75) 0px, transparent 52%),
-                radial-gradient(at 92% 94%, rgba(186, 230, 253, 0.7) 0px, transparent 50%);
-            background-attachment: fixed;
-            color: #1e293b;
-            overflow-x: hidden;
-        }
+  <style>
+    /* Nền Mesh Gradient sáng, hiện đại */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f3f7ff;
+      background-image:
+        radial-gradient(at 8% 12%, rgba(59, 130, 246, 0.18) 0px, transparent 48%),
+        radial-gradient(at 92% 10%, rgba(16, 185, 129, 0.14) 0px, transparent 46%),
+        radial-gradient(at 85% 88%, rgba(99, 102, 241, 0.16) 0px, transparent 50%),
+        radial-gradient(at 14% 85%, rgba(245, 158, 11, 0.12) 0px, transparent 45%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
 
-        /* Thẻ nổi 3D Claymorphism kết hợp Glassmorphism */
-        .card-3d {
-            background: rgba(255, 255, 255, 0.84);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1.5px solid rgba(255, 255, 255, 0.96);
-            box-shadow:
-                0 18px 40px -12px rgba(30, 64, 175, 0.12),
-                0 8px 18px -6px rgba(15, 23, 42, 0.05),
-                inset 0 2px 6px rgba(255, 255, 255, 0.96),
-                inset 0 -3px 8px rgba(148, 163, 184, 0.14);
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-        }
+    /* Thẻ nổi Claymorphism / Glassmorphism */
+    .clay-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 18px 40px -15px rgba(30, 64, 175, 0.12),
+        0 6px 16px -6px rgba(15, 23, 42, 0.06),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    }
 
-        /* Thẻ thống kê nghiêng 3D khi hover */
-        .stat-card-3d {
-            transform-style: preserve-3d;
-            will-change: transform;
-        }
-        .stat-card-3d:hover {
-            box-shadow:
-                0 26px 46px -12px rgba(37, 99, 235, 0.2),
-                0 12px 20px -6px rgba(15, 23, 42, 0.08),
-                inset 0 2px 8px rgba(255, 255, 255, 1);
-        }
-        .stat-inner-3d {
-            transform: translateZ(22px);
-        }
+    /* Hiệu ứng 3D hover cho các thẻ thống kê */
+    .stat-card-3d {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      transform-style: preserve-3d;
+    }
+    .stat-card-3d:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow:
+        0 24px 44px -16px rgba(37, 99, 235, 0.22),
+        0 10px 20px -8px rgba(15, 23, 42, 0.08),
+        inset 0 2px 4px rgba(255, 255, 255, 1);
+    }
 
-        /* Nút bấm 3D nổi khối */
-        .btn-3d-blue {
-            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
-            box-shadow:
-                0 5px 0 #1d4ed8,
-                0 10px 20px -4px rgba(37, 99, 235, 0.42),
-                inset 0 1px 1px rgba(255, 255, 255, 0.55);
-            transition: all 0.14s ease;
-        }
-        .btn-3d-blue:hover {
-            filter: brightness(1.06);
-            transform: translateY(-1px);
-        }
-        .btn-3d-blue:active {
-            transform: translateY(4px);
-            box-shadow: 0 1px 0 #1d4ed8, 0 4px 8px -2px rgba(37, 99, 235, 0.38);
-        }
+    /* Nút bấm nổi khối 3D */
+    .btn-3d {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 5px 0 rgba(29, 78, 216, 0.85), 0 10px 20px -6px rgba(37, 99, 235, 0.45);
+    }
+    .btn-3d:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 0 rgba(29, 78, 216, 0.85), 0 14px 24px -6px rgba(37, 99, 235, 0.5);
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(29, 78, 216, 0.85), 0 4px 10px -4px rgba(37, 99, 235, 0.4);
+    }
 
-        .btn-3d-emerald {
-            background: linear-gradient(180deg, #10b981 0%, #059669 100%);
-            box-shadow:
-                0 5px 0 #047857,
-                0 10px 20px -4px rgba(5, 150, 105, 0.4),
-                inset 0 1px 1px rgba(255, 255, 255, 0.55);
-            transition: all 0.14s ease;
-        }
-        .btn-3d-emerald:hover {
-            filter: brightness(1.06);
-            transform: translateY(-1px);
-        }
-        .btn-3d-emerald:active {
-            transform: translateY(4px);
-            box-shadow: 0 1px 0 #047857, 0 4px 8px -2px rgba(5, 150, 105, 0.35);
-        }
+    .btn-3d-emerald {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 5px 0 rgba(4, 120, 87, 0.85), 0 10px 20px -6px rgba(16, 185, 129, 0.42);
+    }
+    .btn-3d-emerald:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+    .btn-3d-emerald:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(4, 120, 87, 0.85), 0 4px 10px -4px rgba(16, 185, 129, 0.35);
+    }
 
-        .btn-3d-amber {
-            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-            box-shadow:
-                0 5px 0 #b45309,
-                0 10px 20px -4px rgba(217, 119, 6, 0.38),
-                inset 0 1px 1px rgba(255, 255, 255, 0.55);
-            transition: all 0.14s ease;
-        }
-        .btn-3d-amber:hover {
-            filter: brightness(1.06);
-            transform: translateY(-1px);
-        }
-        .btn-3d-amber:active {
-            transform: translateY(4px);
-            box-shadow: 0 1px 0 #b45309;
-        }
+    /* Vùng kéo thả PDF */
+    .drop-zone {
+      transition: all 0.25s ease;
+    }
+    .drop-zone.drag-over {
+      border-color: #2563eb;
+      background-color: rgba(239, 246, 255, 0.9);
+      transform: scale(1.01);
+    }
 
-        .btn-3d-purple {
-            background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
-            box-shadow:
-                0 5px 0 #5b21b6,
-                0 10px 20px -4px rgba(124, 58, 237, 0.4),
-                inset 0 1px 1px rgba(255, 255, 255, 0.55);
-            transition: all 0.14s ease;
-        }
-        .btn-3d-purple:hover {
-            filter: brightness(1.06);
-            transform: translateY(-1px);
-        }
-        .btn-3d-purple:active {
-            transform: translateY(4px);
-            box-shadow: 0 1px 0 #5b21b6, 0 4px 8px -2px rgba(124, 58, 237, 0.35);
-        }
-
-        .btn-3d-white {
-            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-            border: 1px solid #e2e8f0;
-            box-shadow:
-                0 4px 0 #cbd5e1,
-                0 8px 16px -4px rgba(15, 23, 42, 0.08),
-                inset 0 1px 1px rgba(255, 255, 255, 1);
-            transition: all 0.14s ease;
-        }
-        .btn-3d-white:hover {
-            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-            transform: translateY(-1px);
-        }
-        .btn-3d-white:active {
-            transform: translateY(3px);
-            box-shadow: 0 1px 0 #cbd5e1;
-        }
-
-        /* Huy hiệu STT & Icon PDF 3D */
-        .stt-badge-3d {
-            background: linear-gradient(145deg, #eff6ff, #dbeafe);
-            box-shadow:
-                3px 3px 8px rgba(37, 99, 235, 0.2),
-                -2px -2px 6px rgba(255, 255, 255, 0.95),
-                inset 0 1px 2px rgba(255, 255, 255, 0.95);
-            border: 1px solid rgba(191, 219, 254, 0.9);
-        }
-
-        .pdf-icon-3d {
-            background: linear-gradient(145deg, #fee2e2, #fecaca);
-            box-shadow:
-                3px 3px 8px rgba(220, 38, 38, 0.2),
-                -2px -2px 6px rgba(255, 255, 255, 0.95),
-                inset 0 1px 2px rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(254, 202, 202, 0.9);
-        }
-
-        /* Icon giáo dục 3D lơ lửng */
-        .float-slow { animation: floatY 5.5s ease-in-out infinite; }
-        .float-medium { animation: floatY 4.2s ease-in-out infinite; }
-        .float-reverse { animation: floatYReverse 5s ease-in-out infinite; }
-
-        @keyframes floatY {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-12px) rotate(4deg); }
-        }
-        @keyframes floatYReverse {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(10px) rotate(-4deg); }
-        }
-
-        .floating-chip {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1.5px solid rgba(255, 255, 255, 1);
-            box-shadow:
-                0 14px 26px -6px rgba(30, 64, 175, 0.16),
-                inset 0 2px 4px rgba(255, 255, 255, 1);
-        }
-
-        /* Vùng kéo thả PDF */
-        .drop-zone {
-            background: linear-gradient(145deg, rgba(239, 246, 255, 0.8), rgba(255, 255, 255, 0.92));
-            border: 2.5px dashed #93c5fd;
-            transition: all 0.25s ease;
-        }
-        .drop-zone.drag-over {
-            background: linear-gradient(145deg, rgba(219, 234, 254, 0.95), rgba(236, 253, 245, 0.95));
-            border-color: #2563eb;
-            transform: scale(1.01);
-            box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.16);
-        }
-
-        /* Thanh cuộn tinh tế */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: rgba(241, 245, 249, 0.7); }
-        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
-    </style>
+    /* Thanh cuộn tinh gọn */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #eef2ff;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b82f6;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-blue-200 selection:text-blue-900">
+<body class="text-slate-800 antialiased selection:bg-blue-200 selection:text-blue-900">
 
-    <!-- ==================== HEADER 3D ==================== -->
-    <header class="sticky top-0 z-40 px-3 sm:px-4 pt-3 pb-2">
-        <div class="max-w-7xl mx-auto card-3d rounded-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-            <!-- Logo & Tên trường -->
-            <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/30 border-2 border-white relative shrink-0">
-                    <i class="fa-solid fa-school text-xl"></i>
-                    <span class="absolute -bottom-1 -right-1 w-5 h-5 bg-amber-400 rounded-full flex items-center justify-center text-[10px] text-amber-950 font-bold border border-white shadow">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </span>
-                </div>
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600">
-                            KHO VĂN BẢN DÙNG CHUNG
-                        </span>
-                        <span id="headerSyncBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                            Drive & Sheet
-                        </span>
-                    </div>
-                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-800 leading-tight">
-                        TRƯỜNG THPT LÊ DUẨN - TÂY NINH
-                    </h1>
-                </div>
-            </div>
+  <!-- ==================== THÔNG BÁO TOAST (KHÔNG DÙNG ALERT) ==================== -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-            <!-- Các nút truy cập nhanh -->
-            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                <a id="headerDriveBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-3d-blue px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-                    <i class="fa-brands fa-google-drive"></i>
-                    <span>Mở Google Drive</span>
-                </a>
-                <button type="button" onclick="loadFromGoogleSheet(true)" class="btn-3d-emerald px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 cursor-pointer">
-                    <i id="headerRefreshIcon" class="fa-solid fa-arrows-rotate"></i>
-                    <span>Làm mới dữ liệu</span>
-                </button>
+  <!-- ==================== HEADER ==================== -->
+  <header class="pt-6 pb-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="clay-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+      <!-- Họa tiết nền nhẹ -->
+      <div class="absolute -right-10 -top-10 w-44 h-44 bg-gradient-to-br from-blue-400/20 to-indigo-400/20 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-gradient-to-tr from-emerald-400/20 to-cyan-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+      <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+        <div class="flex items-center gap-4 sm:gap-5">
+          <!-- Biểu tượng 3D giáo dục -->
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/30 shrink-0 border border-white/40">
+            <i class="fa-solid fa-graduation-cap text-3xl sm:text-4xl drop-shadow"></i>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold mb-2">
+              <i class="fa-solid fa-school"></i>
+              <span>SỞ GIÁO DỤC VÀ ĐÀO TẠO TÂY NINH</span>
             </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+              KHO VĂN BẢN DÙNG CHUNG
+            </h1>
+            <p class="text-sm sm:text-base font-medium text-slate-600 mt-0.5 flex items-center gap-2">
+              <i class="fa-solid fa-building-columns text-blue-600"></i>
+              <span>Trường THPT Lê Duẩn - Tây Ninh</span>
+            </p>
+          </div>
         </div>
-    </header>
 
-    <!-- ==================== HERO & 4 THẺ THỐNG KÊ 3D ==================== -->
-    <section class="relative px-3 sm:px-4 pt-5 pb-8 overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-            <!-- Banner Hero 3D -->
-            <div class="card-3d rounded-3xl p-6 sm:p-10 relative overflow-hidden mb-7">
-                <!-- Các Icon Giáo Dục 3D lơ lửng -->
-                <div class="hidden lg:flex floating-chip float-slow w-14 h-14 rounded-2xl items-center justify-center text-2xl text-blue-600 absolute top-6 left-8 select-none" title="Mũ tốt nghiệp">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <div class="hidden lg:flex floating-chip float-medium w-12 h-12 rounded-2xl items-center justify-center text-xl text-purple-600 absolute bottom-8 left-16 select-none" title="Sách giáo dục">
-                    <i class="fa-solid fa-book-open"></i>
-                </div>
-                <div class="hidden lg:flex floating-chip float-reverse w-14 h-14 rounded-2xl items-center justify-center text-2xl text-emerald-600 absolute top-8 right-10 select-none" title="Google Drive">
-                    <i class="fa-brands fa-google-drive"></i>
-                </div>
-                <div class="hidden lg:flex floating-chip float-slow w-12 h-12 rounded-2xl items-center justify-center text-xl text-red-500 absolute bottom-8 right-20 select-none" title="Tài liệu PDF">
-                    <i class="fa-solid fa-file-pdf"></i>
-                </div>
-                <div class="hidden xl:flex floating-chip float-medium w-11 h-11 rounded-2xl items-center justify-center text-lg text-amber-500 absolute top-1/2 left-6 -translate-y-1/2 select-none" title="Trường học">
-                    <i class="fa-solid fa-school"></i>
-                </div>
-                <div class="hidden xl:flex floating-chip float-reverse w-11 h-11 rounded-2xl items-center justify-center text-lg text-teal-600 absolute top-1/2 right-6 -translate-y-1/2 select-none" title="Google Sheet">
-                    <i class="fa-solid fa-table-list"></i>
-                </div>
-
-                <div class="relative z-10 text-center max-w-3xl mx-auto">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50/90 border border-blue-200 text-blue-700 text-xs sm:text-sm font-bold mb-4 shadow-sm">
-                        <i class="fa-brands fa-google-drive text-emerald-600"></i>
-                        Lưu trữ 100% Google Drive & Google Sheet • Miễn phí & Tự động
-                    </div>
-                    <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
-                        KHO VĂN BẢN DÙNG CHUNG <br class="hidden sm:block">
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-500">THPT LÊ DUẨN - TÂY NINH</span>
-                    </h2>
-                    <p class="text-slate-600 text-sm sm:text-base font-medium mb-6">
-                        Giáo viên truy cập xem nhanh văn bản .PDF trực tuyến ngay trên trang và tải tệp mới lên kho Google Drive dùng chung chỉ với 1 cú nhấp chuột.
-                    </p>
-                    <div class="flex flex-wrap items-center justify-center gap-3">
-                        <a href="#danh-sach-van-ban" class="btn-3d-blue px-6 py-3 rounded-2xl text-sm font-bold text-white inline-flex items-center gap-2">
-                            <i class="fa-solid fa-magnifying-glass"></i> Tra cứu văn bản
-                        </a>
-                        <a href="#tai-len-van-ban" class="btn-3d-emerald px-6 py-3 rounded-2xl text-sm font-bold text-white inline-flex items-center gap-2">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> Tải file .PDF lên Google Drive
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4 Thẻ Thống Kê 3D có hiệu ứng nghiêng (3D tilt on hover) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <!-- Thẻ 1: Tổng số văn bản -->
-                <div class="card-3d stat-card-3d rounded-3xl p-5 flex items-center gap-4">
-                    <div class="stat-inner-3d w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-blue-500/30 shrink-0">
-                        <i class="fa-solid fa-folder-open"></i>
-                    </div>
-                    <div class="stat-inner-3d min-w-0">
-                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Tổng số văn bản</p>
-                        <p id="statTotalDocs" class="text-2xl font-extrabold text-slate-800">0</p>
-                        <p id="statSheetSyncTime" class="text-[11px] text-blue-600 font-semibold truncate">Đang đồng bộ Sheet...</p>
-                    </div>
-                </div>
-
-                <!-- Thẻ 2: Văn bản mới cập nhật -->
-                <div class="card-3d stat-card-3d rounded-3xl p-5 flex items-center gap-4">
-                    <div class="stat-inner-3d w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-purple-500/30 shrink-0">
-                        <i class="fa-solid fa-calendar-check"></i>
-                    </div>
-                    <div class="stat-inner-3d min-w-0">
-                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Văn bản mới cập nhật</p>
-                        <p id="statMonthDocs" class="text-2xl font-extrabold text-slate-800">0</p>
-                        <p id="statCurrentMonth" class="text-[11px] text-purple-600 font-semibold truncate">Cập nhật liên tục</p>
-                    </div>
-                </div>
-
-                <!-- Thẻ 3: Lưu trữ Google Drive -->
-                <div class="card-3d stat-card-3d rounded-3xl p-5 flex items-center gap-4">
-                    <div class="stat-inner-3d w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-emerald-500/30 shrink-0">
-                        <i class="fa-brands fa-google-drive"></i>
-                    </div>
-                    <div class="stat-inner-3d min-w-0">
-                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Lưu trữ Google Drive</p>
-                        <p class="text-base font-extrabold text-emerald-600 truncate">Định dạng .PDF</p>
-                        <p class="text-[11px] text-slate-500 font-semibold truncate">Tự tạo link xem trực tuyến</p>
-                    </div>
-                </div>
-
-                <!-- Thẻ 4: Đồng bộ Google Sheet -->
-                <div class="card-3d stat-card-3d rounded-3xl p-5 flex items-center gap-4">
-                    <div class="stat-inner-3d w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-amber-500/30 shrink-0">
-                        <i class="fa-solid fa-table-list"></i>
-                    </div>
-                    <div class="stat-inner-3d min-w-0">
-                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Đồng bộ Google Sheet</p>
-                        <p id="statSyncStatus" class="text-base font-extrabold text-amber-600 truncate">Tự động 24/7</p>
-                        <p class="text-[11px] text-slate-500 font-semibold truncate">Toàn trường xem nhanh</p>
-                    </div>
-                </div>
-            </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#uploadSection"
+             class="btn-3d inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-sm">
+            <i class="fa-solid fa-cloud-arrow-up text-base"></i>
+            <span>Tải văn bản PDF lên</span>
+          </a>
         </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+  <main class="px-4 sm:px-6 lg:px-8 pb-16 max-w-7xl mx-auto space-y-8">
+
+    <!-- 1. THẺ THỐNG KÊ 3D -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div class="clay-card stat-card-3d rounded-3xl p-5 flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/30 shrink-0">
+          <i class="fa-solid fa-file-pdf text-2xl"></i>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tổng số văn bản</p>
+          <p id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
+        </div>
+      </div>
+
+      <div class="clay-card stat-card-3d rounded-3xl p-5 flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/30 shrink-0">
+          <i class="fa-solid fa-layer-group text-2xl"></i>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Đang hiển thị</p>
+          <p id="statFiltered" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
+        </div>
+      </div>
+
+      <div class="clay-card stat-card-3d rounded-3xl p-5 flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-md shadow-amber-500/30 shrink-0">
+          <i class="fa-solid fa-folder-tree text-2xl"></i>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Nhóm danh mục</p>
+          <p id="statCategories" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
+        </div>
+      </div>
+
+      <div class="clay-card stat-card-3d rounded-3xl p-5 flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/30 shrink-0">
+          <i class="fa-solid fa-clock-rotate-left text-2xl"></i>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Cập nhật gần nhất</p>
+          <p id="statLastSync" class="text-sm font-bold text-slate-800 mt-1">--:--</p>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== BẢNG TRA CỨU VĂN BẢN DÙNG CHUNG ==================== -->
-    <main id="danh-sach-van-ban" class="flex-1 px-3 sm:px-4 pb-10">
-        <div class="max-w-7xl mx-auto space-y-10">
-
-            <section class="card-3d rounded-3xl p-5 sm:p-8">
-                <!-- Thông báo trạng thái Sheet khi trống hoặc chưa bật quyền xem công khai -->
-                <div id="sheetNoticeBanner" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
-                            <i class="fa-solid fa-circle-info"></i>
-                        </div>
-                        <div class="text-xs sm:text-sm text-amber-900">
-                            <p class="font-extrabold" id="sheetNoticeTitle">Đang hiển thị dữ liệu mẫu tham khảo</p>
-                            <p id="sheetNoticeDesc" class="text-amber-800/90 mt-0.5">Google Sheet hiện đang trống hoặc chưa bật quyền "Bất kỳ ai có liên kết đều có thể xem".</p>
-                        </div>
-                    </div>
-                    <button type="button" onclick="loadFromGoogleSheet(true)" class="btn-3d-white px-3.5 py-2 rounded-xl text-xs font-bold text-amber-800 shrink-0 cursor-pointer">
-                        <i class="fa-solid fa-rotate mr-1"></i> Thử tải lại
-                    </button>
-                </div>
-
-                <!-- Tiêu đề & Thanh tìm kiếm -->
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
-                    <div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800 flex items-center gap-2.5">
-                            <span class="pdf-icon-3d w-10 h-10 rounded-xl text-red-600 flex items-center justify-center">
-                                <i class="fa-solid fa-file-pdf"></i>
-                            </span>
-                            Danh Sách Văn Bản Dùng Chung
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                            Tự động đồng bộ từ Google Sheet của trường. Nhấn <strong>"Xem nhanh"</strong> để đọc PDF trực tiếp ngay trên trang.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <!-- Ô tìm kiếm tức thì -->
-                        <div class="relative flex-1 sm:w-72">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                            <input
-                                type="text"
-                                id="searchInput"
-                                placeholder="Tìm tên văn bản, người đăng..."
-                                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/95 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 outline-none text-sm font-medium text-slate-700 shadow-sm transition"
-                            >
-                        </div>
-
-                        <!-- Nút Làm mới dữ liệu -->
-                        <button type="button" onclick="loadFromGoogleSheet(true)" class="btn-3d-white px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 flex items-center gap-2 cursor-pointer">
-                            <i id="refreshIcon" class="fa-solid fa-arrows-rotate text-blue-600"></i>
-                            <span>Làm mới</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Bộ lọc danh mục 3D -->
-                <div class="flex flex-wrap items-center gap-2.5 mb-6" id="categoryFilters">
-                    <button type="button" data-cat="Tất cả" class="cat-btn btn-3d-blue px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white cursor-pointer">
-                        Tất cả
-                    </button>
-                    <button type="button" data-cat="Kế hoạch" class="cat-btn btn-3d-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">
-                        <i class="fa-regular fa-calendar-check text-blue-500 mr-1"></i> Kế hoạch
-                    </button>
-                    <button type="button" data-cat="Công văn" class="cat-btn btn-3d-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">
-                        <i class="fa-solid fa-envelope-open-text text-emerald-500 mr-1"></i> Công văn
-                    </button>
-                    <button type="button" data-cat="Quy định" class="cat-btn btn-3d-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">
-                        <i class="fa-solid fa-scale-balanced text-purple-500 mr-1"></i> Quy định
-                    </button>
-                    <button type="button" data-cat="Biểu mẫu" class="cat-btn btn-3d-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">
-                        <i class="fa-solid fa-file-signature text-amber-500 mr-1"></i> Biểu mẫu
-                    </button>
-                    <button type="button" data-cat="Thông báo" class="cat-btn btn-3d-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">
-                        <i class="fa-solid fa-bullhorn text-rose-500 mr-1"></i> Thông báo
-                    </button>
-                    <button type="button" data-cat="Khác" class="cat-btn btn-3d-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">
-                        <i class="fa-solid fa-folder text-slate-500 mr-1"></i> Khác
-                    </button>
-                </div>
-
-                <!-- Bảng dữ liệu chính: 3 cột (STT | Tên văn bản | Link xem trực tuyến) -->
-                <div class="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white/85 shadow-inner">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-gradient-to-r from-blue-50 via-purple-50 to-emerald-50 border-b border-slate-200 text-slate-700 text-xs sm:text-sm uppercase tracking-wider">
-                                <th class="py-4 px-3 sm:px-5 font-extrabold w-20 text-center">STT</th>
-                                <th class="py-4 px-3 sm:px-5 font-extrabold">Tên văn bản</th>
-                                <th class="py-4 px-3 sm:px-5 font-extrabold text-right sm:text-center w-80">Link xem trực tuyến</th>
-                            </tr>
-                        </thead>
-                        <tbody id="docTableBody" class="divide-y divide-slate-100 text-sm">
-                            <!-- Dữ liệu render bằng JS -->
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Trạng thái không có kết quả -->
-                <div id="emptyState" class="hidden text-center py-12">
-                    <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-3xl">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </div>
-                    <p class="text-slate-700 font-bold text-base">Không tìm thấy văn bản nào phù hợp</p>
-                    <p class="text-slate-500 text-xs mt-1">Vui lòng thử từ khóa khác hoặc chọn bộ lọc "Tất cả".</p>
-                </div>
-            </section>
-
-            <!-- ==================== KHUNG TẢI FILE .PDF LÊN GOOGLE DRIVE ==================== -->
-            <section id="tai-len-van-ban" class="card-3d rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-                <div class="absolute -top-14 -right-14 w-48 h-48 bg-emerald-200/45 rounded-full blur-2xl pointer-events-none"></div>
-                <div class="absolute -bottom-14 -left-14 w-48 h-48 bg-purple-200/45 rounded-full blur-2xl pointer-events-none"></div>
-
-                <div class="relative z-10">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-                        <div>
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold mb-2">
-                                <i class="fa-brands fa-google-drive"></i> Tự động lưu Google Drive & Ghi Google Sheet
-                            </span>
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800 flex items-center gap-2.5">
-                                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center shadow-md">
-                                    <i class="fa-solid fa-cloud-arrow-up"></i>
-                                </span>
-                                Tải File .PDF Lên Kho Google Drive Dùng Chung
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                                Chọn file <strong>.PDF (tối đa 25MB)</strong> → Hệ thống tự động lưu vào Google Drive của trường, bật quyền xem công khai và ghi link vào Google Sheet.
-                            </p>
-                        </div>
-
-                        <div id="gasStatusPill" class="px-4 py-2 rounded-2xl text-xs font-bold border shrink-0 inline-flex items-center gap-2">
-                            <!-- Trạng thái kết nối GAS render bằng JS -->
-                        </div>
-                    </div>
-
-                    <!-- Thông báo link vừa tạo thành công -->
-                    <div id="uploadSuccessBanner" class="hidden mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                        <div class="flex items-start gap-3 min-w-0">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-solid fa-check"></i>
-                            </div>
-                            <div class="min-w-0 text-xs sm:text-sm">
-                                <p class="font-extrabold text-emerald-900" id="uploadSuccessTitle">Tải lên thành công!</p>
-                                <p class="text-emerald-700 truncate mt-0.5">Link xem: <a id="uploadSuccessLink" href="#" target="_blank" rel="noopener noreferrer" class="underline font-bold"></a></p>
-                            </div>
-                        </div>
-                        <button type="button" id="copyNewLinkBtn" class="btn-3d-emerald px-3.5 py-2 rounded-xl text-xs font-bold text-white shrink-0 cursor-pointer">
-                            <i class="fa-regular fa-copy mr-1"></i> Sao chép link
-                        </button>
-                    </div>
-
-                    <form id="uploadForm" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <!-- Cột trái: Vùng kéo thả PDF -->
-                        <div class="lg:col-span-5 flex flex-col">
-                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2">
-                                1. Chọn hoặc kéo thả tệp .PDF (≤ 25MB) <span class="text-red-500">*</span>
-                            </label>
-                            <div id="dropZone" class="drop-zone flex-1 min-h-[220px] rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer relative">
-                                <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" class="hidden">
-
-                                <!-- Chưa chọn file -->
-                                <div id="dropZoneDefault" class="space-y-2.5">
-                                    <div class="pdf-icon-3d w-16 h-16 mx-auto rounded-2xl flex items-center justify-center text-3xl text-red-600">
-                                        <i class="fa-solid fa-file-pdf"></i>
-                                    </div>
-                                    <p class="text-sm font-extrabold text-slate-700">
-                                        Kéo thả file <span class="text-red-600">.PDF</span> vào đây
-                                    </p>
-                                    <p class="text-xs text-slate-500">hoặc nhấn để chọn từ máy tính / điện thoại</p>
-                                    <span class="inline-block px-3 py-1 rounded-lg bg-blue-100 text-blue-700 text-[11px] font-bold">
-                                        Định dạng .PDF • Dung lượng tối đa 25MB
-                                    </span>
-                                </div>
-
-                                <!-- Đã chọn file -->
-                                <div id="dropZoneSelected" class="hidden w-full">
-                                    <div class="bg-white rounded-2xl p-4 shadow-md border border-emerald-200 flex items-center gap-3 text-left">
-                                        <div class="pdf-icon-3d w-12 h-12 rounded-xl text-red-600 flex items-center justify-center text-2xl shrink-0">
-                                            <i class="fa-solid fa-file-pdf"></i>
-                                        </div>
-                                        <div class="flex-1 min-w-0">
-                                            <p id="selectedFileName" class="text-sm font-extrabold text-slate-800 truncate"></p>
-                                            <p id="selectedFileSize" class="text-xs text-emerald-600 font-bold mt-0.5"></p>
-                                        </div>
-                                        <button type="button" id="clearFileBtn" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-600 flex items-center justify-center transition cursor-pointer" title="Xóa file đã chọn">
-                                            <i class="fa-solid fa-xmark"></i>
-                                        </button>
-                                    </div>
-                                    <p class="text-[11px] text-emerald-700 font-bold mt-3">
-                                        <i class="fa-solid fa-circle-check"></i> Tệp .PDF hợp lệ, sẵn sàng tải lên Google Drive!
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Cột phải: Thông tin văn bản -->
-                        <div class="lg:col-span-7 space-y-4 flex flex-col justify-between">
-                            <div class="space-y-4">
-                                <div>
-                                    <label for="docTitleInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
-                                        2. Tên văn bản <span class="text-red-500">*</span>
-                                    </label>
-                                    <input
-                                        type="text"
-                                        id="docTitleInput"
-                                        required
-                                        placeholder="Tự động điền từ tên file .PDF hoặc nhập tên văn bản..."
-                                        class="w-full px-4 py-2.5 rounded-xl bg-white/95 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 outline-none text-sm font-medium text-slate-800"
-                                    >
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <label for="docCategoryInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
-                                            3. Danh mục văn bản
-                                        </label>
-                                        <select id="docCategoryInput" class="w-full px-4 py-2.5 rounded-xl bg-white/95 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 outline-none text-sm font-medium text-slate-800">
-                                            <option value="Kế hoạch">Kế hoạch</option>
-                                            <option value="Công văn">Công văn</option>
-                                            <option value="Quy định">Quy định</option>
-                                            <option value="Biểu mẫu">Biểu mẫu</option>
-                                            <option value="Thông báo">Thông báo</option>
-                                            <option value="Khác">Khác</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label for="docAuthorInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
-                                            4. Người đăng / Tổ chuyên môn (tùy chọn)
-                                        </label>
-                                        <input
-                                            type="text"
-                                            id="docAuthorInput"
-                                            placeholder="VD: Văn phòng / Tổ Toán - Tin"
-                                            class="w-full px-4 py-2.5 rounded-xl bg-white/95 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 outline-none text-sm font-medium text-slate-800"
-                                        >
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Thanh tiến trình tải lên -->
-                            <div id="uploadProgressWrap" class="hidden">
-                                <div class="flex justify-between text-xs font-bold text-blue-700 mb-1.5">
-                                    <span id="uploadProgressText">Đang mã hóa và tải lên Google Drive...</span>
-                                    <span id="uploadProgressPercent">0%</span>
-                                </div>
-                                <div class="w-full h-3 bg-blue-100 rounded-full overflow-hidden shadow-inner">
-                                    <div id="uploadProgressBar" class="h-full bg-gradient-to-r from-blue-500 via-purple-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-                                </div>
-                            </div>
-
-                            <!-- Nút Submit 3D -->
-                            <div class="pt-2">
-                                <button type="submit" id="submitUploadBtn" class="btn-3d-emerald w-full py-3.5 px-6 rounded-2xl text-sm sm:text-base font-extrabold text-white flex items-center justify-center gap-2.5 cursor-pointer">
-                                    <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
-                                    <span>Tải lên kho dùng chung</span>
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </section>
-        </div>
-    </main>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="px-3 sm:px-4 pb-6 pt-2">
-        <div class="max-w-7xl mx-auto card-3d rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-            <p class="text-xs sm:text-sm font-semibold text-slate-600">
-                <i class="fa-solid fa-graduation-cap text-blue-600 mr-1"></i>
-                Trường THPT Lê Duẩn - Tây Ninh • Kho Văn Bản Dùng Chung (Google Drive & Google Sheet)
-            </p>
-            <span class="text-xs font-bold text-slate-500">
-                <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> Hệ thống đồng bộ tự động
+    <!-- 2. BẢNG DANH SÁCH VĂN BẢN -->
+    <section class="clay-card rounded-3xl p-5 sm:p-7">
+      <!-- Thanh công cụ tìm kiếm & lọc -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 inline-flex items-center justify-center">
+              <i class="fa-solid fa-book-open-reader"></i>
             </span>
+            <span>Danh sách văn bản trực tuyến</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Tra cứu nhanh văn bản từ Google Sheet dùng chung của nhà trường.
+          </p>
         </div>
-    </footer>
 
-    <!-- ==================== MODAL XEM NHANH PDF (GOOGLE DRIVE PREVIEW) ==================== -->
-    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-sm p-2 sm:p-5">
-        <div class="bg-white rounded-3xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-white">
-            <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <i class="fa-solid fa-file-pdf text-red-500 text-xl shrink-0"></i>
-                    <h4 id="previewTitle" class="text-sm sm:text-base font-extrabold text-slate-800 truncate">Xem nhanh văn bản</h4>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <a id="previewOpenDriveBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-3d-blue px-3.5 py-1.5 rounded-xl text-xs font-bold text-white inline-flex items-center gap-1.5">
-                        <i class="fa-brands fa-google-drive"></i> Mở Drive
-                    </a>
-                    <button type="button" onclick="closeModal('previewModal')" class="w-8 h-8 rounded-xl bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-700 cursor-pointer">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="flex-1 bg-slate-100 relative">
-                <iframe id="previewIframe" src="about:blank" class="w-full h-full border-0" allow="autoplay" title="Trình đọc PDF trực tuyến"></iframe>
-            </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <!-- Ô tìm kiếm -->
+          <div class="relative flex-1 sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Tìm tên văn bản..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white/90 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none text-sm transition"
+            />
+          </div>
+
+          <!-- Bộ lọc danh mục -->
+          <div class="relative">
+            <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none"></i>
+            <select
+              id="categoryFilter"
+              class="w-full sm:w-44 pl-10 pr-8 py-2.5 rounded-2xl bg-white/90 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none text-sm font-medium text-slate-700 cursor-pointer transition"
+            >
+              <option value="ALL">Tất cả danh mục</option>
+              <option value="Thông báo">Thông báo</option>
+              <option value="Kế hoạch">Kế hoạch</option>
+              <option value="Quyết định">Quyết định</option>
+              <option value="Chuyên môn">Chuyên môn</option>
+              <option value="Công văn">Công văn</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+
+          <!-- Nút Làm mới -->
+          <button
+            id="refreshBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:bg-blue-50 text-slate-700 hover:text-blue-700 font-semibold text-sm shadow-sm transition active:scale-95"
+          >
+            <i id="refreshIcon" class="fa-solid fa-arrows-rotate"></i>
+            <span>Làm mới</span>
+          </button>
         </div>
+      </div>
+
+      <!-- Trạng thái tải dữ liệu -->
+      <div id="loadingState" class="py-14 text-center">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 mb-3">
+          <i class="fa-solid fa-spinner fa-spin text-2xl"></i>
+        </div>
+        <p class="text-sm font-semibold text-slate-600">Đang đồng bộ danh sách văn bản từ Google Sheet...</p>
+      </div>
+
+      <!-- Trạng thái lỗi / rỗng -->
+      <div id="emptyState" class="hidden py-14 text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 mb-3">
+          <i class="fa-regular fa-folder-open text-3xl"></i>
+        </div>
+        <p id="emptyStateTitle" class="text-base font-bold text-slate-700">Chưa tìm thấy văn bản phù hợp</p>
+        <p id="emptyStateSub" class="text-sm text-slate-500 mt-1">Thử thay đổi từ khóa tìm kiếm hoặc chọn lại danh mục.</p>
+      </div>
+
+      <!-- Bảng 3 cột: STT | Tên văn bản | Link xem trực tuyến -->
+      <div id="tableWrapper" class="hidden overflow-x-auto rounded-2xl border border-slate-200/80 bg-white/75">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-gradient-to-r from-blue-50/90 to-indigo-50/90 text-slate-700 text-xs font-bold uppercase tracking-wider border-b border-slate-200">
+              <th class="py-4 px-4 text-center w-16">STT</th>
+              <th class="py-4 px-4">Tên văn bản</th>
+              <th class="py-4 px-4 text-center w-44">Link xem trực tuyến</th>
+            </tr>
+          </thead>
+          <tbody id="docTableBody" class="divide-y divide-slate-100 text-sm">
+            <!-- Dữ liệu được render bằng JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. KHUNG TẢI FILE .PDF LÊN KHO DÙNG CHUNG -->
+    <section id="uploadSection" class="clay-card rounded-3xl p-5 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 inline-flex items-center justify-center">
+              <i class="fa-solid fa-file-arrow-up"></i>
+            </span>
+            <span>Tải văn bản PDF lên kho dùng chung</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Dành cho cán bộ, giáo viên Trường THPT Lê Duẩn đóng góp văn bản mới (định dạng <strong>.PDF</strong>, tối đa <strong>25MB</strong>).
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold self-start sm:self-center">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Tự động lưu Drive &amp; ghi Sheet</span>
+        </span>
+      </div>
+
+      <form id="uploadForm" class="space-y-5">
+        <!-- Vùng kéo thả file PDF -->
+        <div
+          id="dropZone"
+          class="drop-zone relative border-2 border-dashed border-blue-300 rounded-3xl p-6 sm:p-8 text-center bg-blue-50/40 cursor-pointer hover:bg-blue-50/80"
+        >
+          <input
+            id="pdfFileInput"
+            type="file"
+            accept=".pdf,application/pdf"
+            class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+          />
+          <div id="dropZoneDefault">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-white shadow-md shadow-blue-500/10 text-blue-600 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-cloud-arrow-up text-3xl"></i>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-slate-800">
+              Kéo thả file PDF vào đây hoặc <span class="text-blue-600 underline">nhấn để chọn file</span>
+            </p>
+            <p class="text-xs text-slate-500 mt-1">Chỉ hỗ trợ tệp tin PDF (.pdf) với dung lượng tối đa 25MB</p>
+          </div>
+
+          <!-- Thông tin file đã chọn -->
+          <div id="dropZoneSelected" class="hidden flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-file-pdf text-2xl"></i>
+            </div>
+            <div class="text-center sm:text-left">
+              <p id="selectedFileName" class="text-sm font-bold text-slate-900 break-all"></p>
+              <p id="selectedFileSize" class="text-xs text-slate-500 mt-0.5"></p>
+            </div>
+            <button
+              id="clearFileBtn"
+              type="button"
+              class="relative z-10 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-red-50 hover:text-red-600 text-xs font-semibold text-slate-600 transition"
+            >
+              <i class="fa-solid fa-xmark mr-1"></i>Đổi file
+            </button>
+          </div>
+        </div>
+
+        <!-- Tên văn bản & Danh mục -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="md:col-span-2">
+            <label for="docTitleInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+              Tên văn bản <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="docTitleInput"
+              type="text"
+              required
+              placeholder="Ví dụ: Kế hoạch tổ chức thi học kỳ I năm học 2026-2027"
+              class="w-full px-4 py-3 rounded-2xl bg-white/95 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none text-sm transition"
+            />
+          </div>
+
+          <div>
+            <label for="docCategoryInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+              Danh mục <span class="text-red-500">*</span>
+            </label>
+            <select
+              id="docCategoryInput"
+              required
+              class="w-full px-4 py-3 rounded-2xl bg-white/95 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none text-sm font-medium text-slate-700 transition"
+            >
+              <option value="Thông báo">Thông báo</option>
+              <option value="Kế hoạch">Kế hoạch</option>
+              <option value="Quyết định">Quyết định</option>
+              <option value="Chuyên môn">Chuyên môn</option>
+              <option value="Công văn">Công văn</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Trạng thái tải lên -->
+        <div id="uploadStatusBox" class="hidden rounded-2xl p-4 text-sm font-medium flex items-center gap-3"></div>
+
+        <!-- Nút gửi -->
+        <div class="flex justify-end">
+          <button
+            id="uploadSubmitBtn"
+            type="submit"
+            class="btn-3d-emerald inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            <i id="uploadBtnIcon" class="fa-solid fa-paper-plane"></i>
+            <span id="uploadBtnText">Tải lên kho dùng chung</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-6 text-center text-xs text-slate-500 border-t border-slate-200/70 bg-white/50">
+    <p class="font-semibold text-slate-600">Cổng thông tin Kho Văn Bản Dùng Chung - Trường THPT Lê Duẩn - Tây Ninh</p>
+    <p class="mt-1">Hệ thống lưu trữ và tra cứu văn bản nội bộ dành cho Cán bộ - Giáo viên - Nhân viên.</p>
+  </footer>
+
+  <!-- ==================== MODAL XEM NHANH VĂN BẢN (CHỈ CÓ TIÊU ĐỀ, IFRAME VÀ NÚT ĐÓNG) ==================== -->
+  <div
+    id="previewModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-sm p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden border border-white/60">
+      <!-- Header Modal -->
+      <div class="flex items-center justify-between gap-4 px-5 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-file-pdf text-lg"></i>
+          </div>
+          <h3 id="previewTitle" class="text-sm sm:text-base font-bold truncate">Xem nhanh văn bản</h3>
+        </div>
+
+        <button
+          id="closePreviewBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs sm:text-sm font-semibold transition shrink-0"
+        >
+          <i class="fa-solid fa-xmark text-base"></i>
+          <span>Đóng</span>
+        </button>
+      </div>
+
+      <!-- Khung xem PDF -->
+      <div class="relative flex-1 bg-slate-100">
+        <div id="previewLoader" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-100 z-10">
+          <i class="fa-solid fa-spinner fa-spin text-3xl text-blue-600 mb-2"></i>
+          <p class="text-sm font-medium text-slate-600">Đang tải tài liệu xem nhanh...</p>
+        </div>
+        <iframe
+          id="previewFrame"
+          src=""
+          class="w-full h-full border-0"
+          allow="autoplay"
+        ></iframe>
+      </div>
     </div>
+  </div>
 
-    <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CẤU HÌNH GẮN CỨNG CHO HỆ THỐNG (KHÔNG DÙNG LOCALSTORAGE / MODAL CÀI ĐẶT)
+     * =========================================================================
+     */
+    const CONFIG = {
+      DRIVE_FOLDER_URL: "https://drive.google.com/drive/folders/1wCYPyLWsrXCKNz579709hmoyY4e9PVFJ?usp=drive_link",
+      SHEET_ID: "1LtkqO_Ab6Don37WkVafv0zB3Ws_uP35Xepz73zffB2M",
+      SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/1LtkqO_Ab6Don37WkVafv0zB3Ws_uP35Xepz73zffB2M/gviz/tq?tqx=out:csv",
+      // QUẢN TRỊ VIÊN DÁN URL WEB APP SAU KHI TRIỂN KHAI FILE Code.gs VÀO ĐÂY:
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbx8qDLIOjhRqjAZ_ucSLngr4JLuajmciEiDpV-uNWdij1Tc0odwSWEm5bUKye2R10lr/exec"
+    };
 
-    <!-- ==================== JAVASCRIPT ==================== -->
-    <script>
-        /**
-         * CẤU HÌNH CỐ ĐỊNH - TRƯỜNG THPT LÊ DUẨN - TÂY NINH
-         * Gắn cứng thông tin kết nối thật, KHÔNG đọc từ localStorage để tránh bị chỉnh sửa.
-         */
-        const CONFIG = {
-            DRIVE_FOLDER_URL: "https://drive.google.com/drive/folders/1wCYPyLWsrXCKNz579709hmoyY4e9PVFJ?usp=drive_link",
-            DRIVE_FOLDER_ID: "1wCYPyLWsrXCKNz579709hmoyY4e9PVFJ",
-            SHEET_ID: "1LtkqO_Ab6Don37WkVafv0zB3Ws_uP35Xepz73zffB2M",
-            SHEET_URL: "https://docs.google.com/spreadsheets/d/1LtkqO_Ab6Don37WkVafv0zB3Ws_uP35Xepz73zffB2M/edit?usp=sharing",
-            SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/1LtkqO_Ab6Don37WkVafv0zB3Ws_uP35Xepz73zffB2M/gviz/tq?tqx=out:csv",
-            // QUẢN TRỊ VIÊN DÁN URL WEB APP SAU KHI TRIỂN KHAI FILE Code.gs VÀO DÒNG DƯỚI ĐÂY TRƯỚC KHI ĐẨY LÊN GITHUB:
-            APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbx8qDLIOjhRqjAZ_ucSLngr4JLuajmciEiDpV-uNWdij1Tc0odwSWEm5bUKye2R10lr/exec"
-        };
+    const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024; // Giới hạn 25MB
 
-        const MAX_PDF_SIZE_BYTES = 25 * 1024 * 1024; // 25MB
+    // Trạng thái ứng dụng
+    let allDocuments = [];
+    let selectedPdfFile = null;
 
-        // Trạng thái ứng dụng
-        let allDocuments = [];
-        let activeCategory = "Tất cả";
-        let selectedPdfFile = null;
+    // Phần tử DOM
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const refreshIcon = document.getElementById('refreshIcon');
 
-        // ==================== KHỞI TẠO ====================
-        document.addEventListener("DOMContentLoaded", () => {
-            updateStaticUI();
-            init3DTiltEffect();
-            initFilterEvents();
-            initUploadEvents();
-            loadFromGoogleSheet(false);
+    const loadingState = document.getElementById('loadingState');
+    const emptyState = document.getElementById('emptyState');
+    const emptyStateTitle = document.getElementById('emptyStateTitle');
+    const emptyStateSub = document.getElementById('emptyStateSub');
+    const tableWrapper = document.getElementById('tableWrapper');
+    const docTableBody = document.getElementById('docTableBody');
+
+    const statTotal = document.getElementById('statTotal');
+    const statFiltered = document.getElementById('statFiltered');
+    const statCategories = document.getElementById('statCategories');
+    const statLastSync = document.getElementById('statLastSync');
+
+    // Modal Xem nhanh
+    const previewModal = document.getElementById('previewModal');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewFrame = document.getElementById('previewFrame');
+    const previewLoader = document.getElementById('previewLoader');
+    const closePreviewBtn = document.getElementById('closePreviewBtn');
+
+    // Form Tải lên
+    const uploadForm = document.getElementById('uploadForm');
+    const dropZone = document.getElementById('dropZone');
+    const pdfFileInput = document.getElementById('pdfFileInput');
+    const dropZoneDefault = document.getElementById('dropZoneDefault');
+    const dropZoneSelected = document.getElementById('dropZoneSelected');
+    const selectedFileName = document.getElementById('selectedFileName');
+    const selectedFileSize = document.getElementById('selectedFileSize');
+    const clearFileBtn = document.getElementById('clearFileBtn');
+    const docTitleInput = document.getElementById('docTitleInput');
+    const docCategoryInput = document.getElementById('docCategoryInput');
+    const uploadStatusBox = document.getElementById('uploadStatusBox');
+    const uploadSubmitBtn = document.getElementById('uploadSubmitBtn');
+    const uploadBtnIcon = document.getElementById('uploadBtnIcon');
+    const uploadBtnText = document.getElementById('uploadBtnText');
+
+    /**
+     * Hiển thị thông báo Toast hiện đại (thay thế hoàn toàn alert)
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+
+      const styles = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-red-600 text-white border-red-500',
+        warning: 'bg-amber-500 text-white border-amber-400',
+        info: 'bg-blue-600 text-white border-blue-500'
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-exclamation',
+        warning: 'fa-triangle-exclamation',
+        info: 'fa-circle-info'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl border text-sm font-semibold transition-all duration-300 translate-x-4 opacity-0 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.info} text-lg shrink-0"></i>
+        <span class="leading-snug">${escapeHtml(message)}</span>
+      `;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-x-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-x-4', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    /**
+     * Chống XSS khi render chuỗi từ Sheet
+     */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Phân tích cú pháp CSV chuẩn RFC 4180 (hỗ trợ dấu phẩy và xuống dòng trong ngoặc kép)
+     */
+    function parseCSV(csvText) {
+      const rows = [];
+      let currentRow = [];
+      let currentVal = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const char = csvText[i];
+        const nextChar = csvText[i + 1];
+
+        if (inQuotes) {
+          if (char === '"' && nextChar === '"') {
+            currentVal += '"';
+            i++;
+          } else if (char === '"') {
+            inQuotes = false;
+          } else {
+            currentVal += char;
+          }
+        } else {
+          if (char === '"') {
+            inQuotes = true;
+          } else if (char === ',') {
+            currentRow.push(currentVal.trim());
+            currentVal = '';
+          } else if (char === '\r' && nextChar === '\n') {
+            currentRow.push(currentVal.trim());
+            rows.push(currentRow);
+            currentRow = [];
+            currentVal = '';
+            i++;
+          } else if (char === '\n' || char === '\r') {
+            currentRow.push(currentVal.trim());
+            rows.push(currentRow);
+            currentRow = [];
+            currentVal = '';
+          } else {
+            currentVal += char;
+          }
+        }
+      }
+
+      if (currentVal.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentVal.trim());
+        rows.push(currentRow);
+      }
+      return rows;
+    }
+
+    /**
+     * Chuẩn hóa dữ liệu từ các cột của Google Sheet
+     * Tự động nhận diện linh hoạt tên cột: Tên văn bản, Link, Danh mục, Ngày cập nhật
+     */
+    function mapRowsToDocuments(rows) {
+      if (!rows || rows.length < 2) return [];
+
+      const headers = rows[0].map(h => h.toLowerCase().trim());
+
+      // Tìm chỉ số cột theo từ khóa tiêu đề
+      const findCol = (keywords, fallbackIdx) => {
+        const idx = headers.findIndex(h => keywords.some(k => h.includes(k)));
+        return idx !== -1 ? idx : fallbackIdx;
+      };
+
+      const titleIdx = findCol(['tên', 'văn bản', 'tiêu đề', 'title', 'name'], 1);
+      const linkIdx = findCol(['link', 'url', 'liên kết', 'xem', 'đường dẫn', 'drive'], 2);
+      const catIdx = findCol(['danh mục', 'loại', 'nhóm', 'category'], 3);
+      const dateIdx = findCol(['ngày', 'thời gian', 'cập nhật', 'date', 'time'], 4);
+
+      const docs = [];
+      for (let i = 1; i < rows.length; i++) {
+        const row = rows[i];
+        if (!row || row.every(cell => !cell)) continue;
+
+        const title = (row[titleIdx] || '').trim();
+        let url = (row[linkIdx] || '').trim();
+
+        // Nếu cột link chưa đúng vị trí, thử quét ô nào chứa http
+        if (!url.startsWith('http')) {
+          const foundUrl = row.find(cell => typeof cell === 'string' && cell.trim().startsWith('http'));
+          if (foundUrl) url = foundUrl.trim();
+        }
+
+        if (!title && !url) continue;
+
+        docs.push({
+          title: title || 'Văn bản chưa đặt tên',
+          url: url,
+          category: (row[catIdx] || 'Khác').trim() || 'Khác',
+          updatedAt: (row[dateIdx] || '').trim()
+        });
+      }
+      return docs;
+    }
+
+    /**
+     * Tải danh sách văn bản trực tiếp từ Google Sheet CSV
+     */
+    async function fetchDocuments(showNotify = false) {
+      loadingState.classList.remove('hidden');
+      tableWrapper.classList.add('hidden');
+      emptyState.classList.add('hidden');
+      refreshIcon.classList.add('fa-spin');
+
+      try {
+        // Thêm tham số chống cache để luôn lấy dữ liệu mới nhất
+        const cacheBuster = `&_t=${Date.now()}`;
+        const response = await fetch(CONFIG.SHEET_CSV_URL + cacheBuster);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const csvText = await response.text();
+        const rows = parseCSV(csvText);
+        allDocuments = mapRowsToDocuments(rows);
+
+        // Cập nhật thống kê
+        const uniqueCats = new Set(allDocuments.map(d => d.category).filter(Boolean));
+        statTotal.textContent = allDocuments.length;
+        statCategories.textContent = uniqueCats.size;
+
+        const now = new Date();
+        statLastSync.textContent = now.toLocaleTimeString('vi-VN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
         });
 
-        function isRunningInsideGas() {
-            return typeof google !== "undefined" && google.script && google.script.run;
+        renderDocuments();
+
+        if (showNotify) {
+          showToast('Đã cập nhật danh sách văn bản mới nhất!', 'success');
         }
+      } catch (err) {
+        console.error('Lỗi tải Google Sheet:', err);
+        loadingState.classList.add('hidden');
+        tableWrapper.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        emptyStateTitle.textContent = 'Không thể tải dữ liệu từ Google Sheet';
+        emptyStateSub.textContent = 'Vui lòng kiểm tra kết nối mạng hoặc quyền chia sẻ công khai của trang tính.';
+        showToast('Lỗi đồng bộ dữ liệu từ Google Sheet.', 'error');
+      } finally {
+        refreshIcon.classList.remove('fa-spin');
+      }
+    }
 
-        function updateStaticUI() {
-            document.getElementById("headerDriveBtn").href = CONFIG.DRIVE_FOLDER_URL;
+    /**
+     * Màu sắc nhãn danh mục
+     */
+    function getCategoryBadgeClass(category) {
+      const map = {
+        'Thông báo': 'bg-blue-100 text-blue-700 border-blue-200',
+        'Kế hoạch': 'bg-emerald-100 text-emerald-700 border-emerald-200',
+        'Quyết định': 'bg-rose-100 text-rose-700 border-rose-200',
+        'Chuyên môn': 'bg-purple-100 text-purple-700 border-purple-200',
+        'Công văn': 'bg-amber-100 text-amber-800 border-amber-200',
+        'Khác': 'bg-slate-100 text-slate-700 border-slate-200'
+      };
+      return map[category] || 'bg-indigo-100 text-indigo-700 border-indigo-200';
+    }
 
-            const pill = document.getElementById("gasStatusPill");
-            if (isRunningInsideGas() || CONFIG.APPS_SCRIPT_URL) {
-                pill.className = "px-4 py-2 rounded-2xl text-xs font-bold border bg-emerald-50 text-emerald-700 border-emerald-200 shrink-0 inline-flex items-center gap-2";
-                pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Sẵn sàng tải file .PDF lên Google Drive`;
-            } else {
-                pill.className = "px-4 py-2 rounded-2xl text-xs font-bold border bg-amber-50 text-amber-800 border-amber-200 shrink-0 inline-flex items-center gap-2";
-                pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Chức năng tải lên đang chờ quản trị viên kích hoạt`;
-            }
-        }
+    /**
+     * Kiểm tra link có phải OneDrive / SharePoint hay không
+     */
+    function isOneDriveOrSharePoint(url) {
+      if (!url) return false;
+      const lower = url.toLowerCase();
+      return (
+        lower.includes('sharepoint.com') ||
+        lower.includes('1drv.ms') ||
+        lower.includes('onedrive.live.com')
+      );
+    }
 
-        // ==================== ĐỌC DỮ LIỆU TỪ GOOGLE SHEET (CSV) ====================
-        async function loadFromGoogleSheet(showFeedback = false) {
-            const refreshIcon = document.getElementById("refreshIcon");
-            const headerRefreshIcon = document.getElementById("headerRefreshIcon");
-            if (refreshIcon) refreshIcon.classList.add("fa-spin");
-            if (headerRefreshIcon) headerRefreshIcon.classList.add("fa-spin");
+    /**
+     * Render bảng danh sách văn bản theo bộ lọc & tìm kiếm
+     */
+    function renderDocuments() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const selectedCat = categoryFilter.value;
 
-            const syncTimeEl = document.getElementById("statSheetSyncTime");
-            const syncStatusEl = document.getElementById("statSyncStatus");
-            const noticeBanner = document.getElementById("sheetNoticeBanner");
-            const noticeTitle = document.getElementById("sheetNoticeTitle");
-            const noticeDesc = document.getElementById("sheetNoticeDesc");
+      const filtered = allDocuments.filter(doc => {
+        const matchKeyword =
+          !keyword ||
+          doc.title.toLowerCase().includes(keyword) ||
+          doc.category.toLowerCase().includes(keyword) ||
+          doc.updatedAt.toLowerCase().includes(keyword);
 
-            try {
-                const csvUrl = `${CONFIG.SHEET_CSV_URL}&_t=${Date.now()}`;
-                const res = await fetch(csvUrl, { cache: "no-store" });
-                if (!res.ok) throw new Error("HTTP " + res.status);
+        const matchCategory = selectedCat === 'ALL' || doc.category.toLowerCase() === selectedCat.toLowerCase();
+        return matchKeyword && matchCategory;
+      });
 
-                const csvText = await res.text();
-                if (csvText.trim().startsWith("<!DOCTYPE") || csvText.trim().startsWith("<html")) {
-                    throw new Error("NOT_PUBLIC");
+      statFiltered.textContent = filtered.length;
+      loadingState.classList.add('hidden');
+
+      if (filtered.length === 0) {
+        tableWrapper.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        emptyStateTitle.textContent = 'Chưa tìm thấy văn bản phù hợp';
+        emptyStateSub.textContent = 'Thử thay đổi từ khóa tìm kiếm hoặc chọn lại danh mục.';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tableWrapper.classList.remove('hidden');
+
+      docTableBody.innerHTML = filtered
+        .map((doc, idx) => {
+          const badgeClass = getCategoryBadgeClass(doc.category);
+          const isMsLink = isOneDriveOrSharePoint(doc.url);
+          const safeTitle = escapeHtml(doc.title);
+          const safeCat = escapeHtml(doc.category);
+          const safeDate = escapeHtml(doc.updatedAt);
+
+          return `
+            <tr class="hover:bg-blue-50/50 transition-colors group">
+              <td class="py-4 px-4 text-center font-bold text-slate-500">
+                ${idx + 1}
+              </td>
+              <td class="py-4 px-4">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-red-50 border border-red-100 text-red-500 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-file-pdf text-lg"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-bold text-slate-800 group-hover:text-blue-700 transition-colors leading-snug break-words">
+                      ${safeTitle}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeClass}">
+                        ${safeCat}
+                      </span>
+                      ${
+                        safeDate
+                          ? `<span class="inline-flex items-center gap-1 text-xs text-slate-500">
+                               <i class="fa-regular fa-calendar"></i>
+                               ${safeDate}
+                             </span>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4 text-center">
+                ${
+                  doc.url
+                    ? `<button
+                         type="button"
+                         data-url="${escapeHtml(doc.url)}"
+                         data-title="${safeTitle}"
+                         onclick="handleQuickView(this.dataset.url, this.dataset.title)"
+                         class="btn-3d inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs sm:text-sm font-semibold whitespace-nowrap"
+                         title="${isMsLink ? 'Mở văn bản OneDrive/SharePoint ở tab mới' : 'Xem nhanh văn bản trực tuyến'}"
+                       >
+                         <i class="fa-solid ${isMsLink ? 'fa-arrow-up-right-from-square' : 'fa-eye'}"></i>
+                         <span>Xem nhanh</span>
+                       </button>`
+                    : `<span class="text-xs text-slate-400 italic">Chưa có link</span>`
                 }
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
 
-                const parsedDocs = parseGoogleSheetCSV(csvText);
-                allDocuments = parsedDocs;
+    /**
+     * Xử lý sự kiện nhấn nút "Xem nhanh":
+     * - Link OneDrive / SharePoint -> mở thẳng sang tab mới (tránh Microsoft chặn iframe)
+     * - Link Google Drive -> trích xuất ID và mở dạng /preview ngay trong Modal
+     */
+    function handleQuickView(url, title) {
+      if (!url) {
+        showToast('Văn bản này chưa có đường dẫn hợp lệ.', 'warning');
+        return;
+      }
 
-                if (parsedDocs.length === 0) {
-                    syncTimeEl.textContent = "Đã kết nối (0 văn bản)";
-                    syncStatusEl.textContent = "Đã đồng bộ";
-                    noticeTitle.textContent = "Google Sheet hiện chưa có văn bản nào";
-                    noticeDesc.textContent = "Giáo viên có thể tải văn bản .PDF đầu tiên lên kho dùng chung ở khung bên dưới.";
-                    noticeBanner.classList.remove("hidden");
-                    if (showFeedback) showToast("Đã kết nối Google Sheet (hiện chưa có văn bản).", "info");
-                } else {
-                    syncTimeEl.textContent = "Đồng bộ lúc " + new Date().toLocaleTimeString("vi-VN");
-                    syncStatusEl.textContent = "Hoạt động tốt";
-                    noticeBanner.classList.add("hidden");
-                    if (showFeedback) showToast(`Đã tải thành công ${parsedDocs.length} văn bản từ Google Sheet!`, "success");
-                }
-            } catch (err) {
-                console.warn("Không thể đọc Google Sheet CSV:", err);
-                allDocuments = [];
-                syncTimeEl.textContent = "Lỗi kết nối Sheet";
-                syncStatusEl.textContent = "Chưa đồng bộ";
-                noticeTitle.textContent = "Chưa thể tải dữ liệu từ Google Sheet";
-                noticeDesc.textContent = "Vui lòng kiểm tra kết nối mạng hoặc liên hệ quản trị viên để bật quyền xem công khai cho Google Sheet.";
-                noticeBanner.classList.remove("hidden");
-                if (showFeedback) showToast("Không thể tải dữ liệu từ Google Sheet. Vui lòng thử lại sau.", "error");
-            } finally {
-                if (refreshIcon) setTimeout(() => refreshIcon.classList.remove("fa-spin"), 400);
-                if (headerRefreshIcon) setTimeout(() => headerRefreshIcon.classList.remove("fa-spin"), 400);
-                updateStats();
-                renderDocuments();
+      // 1. Nếu là link OneDrive / SharePoint -> Tự động mở sang tab mới
+      if (isOneDriveOrSharePoint(url)) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      // 2. Nếu là link Google Drive -> Chuyển sang dạng /preview để xem trong Modal
+      let previewUrl = url;
+      const driveIdMatch =
+        url.match(/\/d\/([a-zA-Z0-9_-]+)/) ||
+        url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+
+      if (driveIdMatch && driveIdMatch[1]) {
+        previewUrl = `https://drive.google.com/file/d/${driveIdMatch[1]}/preview`;
+      }
+
+      previewTitle.textContent = title || 'Xem nhanh văn bản';
+      previewLoader.classList.remove('hidden');
+      previewFrame.src = previewUrl;
+      previewModal.classList.remove('hidden');
+      previewModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    /**
+     * Đóng Modal Xem nhanh
+     */
+    function closePreviewModal() {
+      previewModal.classList.add('hidden');
+      previewModal.classList.remove('flex');
+      previewFrame.src = '';
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    previewFrame.addEventListener('load', () => {
+      previewLoader.classList.add('hidden');
+    });
+
+    closePreviewBtn.addEventListener('click', closePreviewModal);
+    previewModal.addEventListener('click', (e) => {
+      if (e.target === previewModal) closePreviewModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !previewModal.classList.contains('hidden')) {
+        closePreviewModal();
+      }
+    });
+
+    /**
+     * =========================================================================
+     * XỬ LÝ CHỌN / KÉO THẢ VÀ TẢI FILE PDF LÊN KHO DÙNG CHUNG
+     * =========================================================================
+     */
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function setSelectedFile(file) {
+      if (!file) return;
+
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      if (!isPdf) {
+        showToast('Vui lòng chỉ chọn tệp tin định dạng .PDF!', 'error');
+        clearSelectedFile();
+        return;
+      }
+
+      if (file.size > MAX_FILE_SIZE_BYTES) {
+        showToast('Dung lượng file vượt quá giới hạn 25MB!', 'error');
+        clearSelectedFile();
+        return;
+      }
+
+      selectedPdfFile = file;
+      selectedFileName.textContent = file.name;
+      selectedFileSize.textContent = formatFileSize(file.size);
+
+      dropZoneDefault.classList.add('hidden');
+      dropZoneSelected.classList.remove('hidden');
+
+      // Tự động điền tên văn bản từ tên file (bỏ đuôi .pdf) nếu ô tên đang trống
+      if (!docTitleInput.value.trim()) {
+        docTitleInput.value = file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim();
+      }
+    }
+
+    function clearSelectedFile() {
+      selectedPdfFile = null;
+      pdfFileInput.value = '';
+      dropZoneDefault.classList.remove('hidden');
+      dropZoneSelected.classList.add('hidden');
+    }
+
+    pdfFileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        setSelectedFile(e.target.files[0]);
+      }
+    });
+
+    clearFileBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      clearSelectedFile();
+    });
+
+    // Kéo thả file
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drag-over');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(evt => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+      });
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      const files = e.dataTransfer.files;
+      if (files && files[0]) {
+        setSelectedFile(files[0]);
+      }
+    });
+
+    /**
+     * Đọc file sang Base64
+     */
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = reader.result || '';
+          const base64 = result.includes(',') ? result.split(',')[1] : result;
+          resolve(base64);
+        };
+        reader.onerror = () => reject(new Error('Không thể đọc tệp tin.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setUploadStatus(message, type = 'info') {
+      const styles = {
+        info: 'bg-blue-50 text-blue-700 border border-blue-200',
+        success: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+        error: 'bg-red-50 text-red-700 border border-red-200'
+      };
+      const icons = {
+        info: 'fa-spinner fa-spin',
+        success: 'fa-circle-check',
+        error: 'fa-circle-exclamation'
+      };
+      uploadStatusBox.className = `rounded-2xl p-4 text-sm font-semibold flex items-center gap-3 ${styles[type] || styles.info}`;
+      uploadStatusBox.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.info} text-lg shrink-0"></i>
+        <span>${escapeHtml(message)}</span>
+      `;
+      uploadStatusBox.classList.remove('hidden');
+    }
+
+    /**
+     * Gửi file PDF lên Apps Script (hỗ trợ cả google.script.run và Web App URL)
+     */
+    uploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!selectedPdfFile) {
+        showToast('Vui lòng chọn một file PDF trước khi tải lên.', 'warning');
+        return;
+      }
+
+      const title = docTitleInput.value.trim();
+      const category = docCategoryInput.value;
+      if (!title) {
+        showToast('Vui lòng nhập tên văn bản.', 'warning');
+        docTitleInput.focus();
+        return;
+      }
+
+      const hasGoogleScriptRun = typeof google !== 'undefined' && google.script && google.script.run;
+      if (!hasGoogleScriptRun && !CONFIG.APPS_SCRIPT_URL) {
+        setUploadStatus(
+          'Chưa cấu hình APPS_SCRIPT_URL trong mã nguồn. Quản trị viên vui lòng dán URL Web App sau khi triển khai Code.gs.',
+          'error'
+        );
+        showToast('Chưa có URL Web App Apps Script để tải file lên.', 'error');
+        return;
+      }
+
+      // Khóa nút gửi
+      uploadSubmitBtn.disabled = true;
+      uploadBtnIcon.className = 'fa-solid fa-spinner fa-spin';
+      uploadBtnText.textContent = 'Đang tải lên...';
+      setUploadStatus('Đang mã hóa và tải tệp PDF lên Google Drive...', 'info');
+
+      try {
+        const base64Data = await readFileAsBase64(selectedPdfFile);
+        const payload = {
+          fileName: selectedPdfFile.name,
+          mimeType: 'application/pdf',
+          base64Data: base64Data,
+          title: title,
+          category: category
+        };
+
+        if (hasGoogleScriptRun) {
+          // Chạy trực tiếp trong môi trường Google Apps Script
+          await new Promise((resolve, reject) => {
+            google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler(reject)
+              .uploadPdfToDrive(payload);
+          });
+        } else {
+          // Gửi qua Fetch tới Web App URL (từ GitHub Pages)
+          const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            throw new Error(`Máy chủ phản hồi lỗi HTTP ${res.status}`);
+          }
+
+          const resultText = await res.text();
+          try {
+            const parsed = JSON.parse(resultText);
+            if (parsed && parsed.success === false) {
+              throw new Error(parsed.message || 'Tải lên thất bại.');
             }
-        }
-
-        function parseGoogleSheetCSV(csvText) {
-            const rows = [];
-            let currentRow = [];
-            let currentVal = "";
-            let inQuotes = false;
-
-            for (let i = 0; i < csvText.length; i++) {
-                const char = csvText[i];
-                const nextChar = csvText[i + 1];
-
-                if (inQuotes) {
-                    if (char === '"' && nextChar === '"') {
-                        currentVal += '"';
-                        i++;
-                    } else if (char === '"') {
-                        inQuotes = false;
-                    } else {
-                        currentVal += char;
-                    }
-                } else {
-                    if (char === '"') {
-                        inQuotes = true;
-                    } else if (char === ',') {
-                        currentRow.push(currentVal.trim());
-                        currentVal = "";
-                    } else if (char === '\r' || char === '\n') {
-                        if (char === '\r' && nextChar === '\n') i++;
-                        currentRow.push(currentVal.trim());
-                        if (currentRow.some(c => c !== "")) rows.push(currentRow);
-                        currentRow = [];
-                        currentVal = "";
-                    } else {
-                        currentVal += char;
-                    }
-                }
+          } catch (jsonErr) {
+            // Nếu Web App trả về chuỗi thuần vẫn coi là thành công nếu HTTP 200
+            if (jsonErr.message && jsonErr.message !== 'Unexpected token' && !resultText.trim().startsWith('{')) {
+              // bỏ qua lỗi parse nếu không phải JSON
+            } else if (jsonErr.message && resultText.trim().startsWith('{')) {
+              throw jsonErr;
             }
-            if (currentVal || currentRow.length > 0) {
-                currentRow.push(currentVal.trim());
-                if (currentRow.some(c => c !== "")) rows.push(currentRow);
-            }
-
-            if (rows.length < 2) return [];
-
-            const headers = rows[0].map(h => normalizeText(h));
-            const findCol = (keywords, fallbackIdx) => {
-                const idx = headers.findIndex(h => keywords.some(k => h.includes(k)));
-                return idx !== -1 ? idx : fallbackIdx;
-            };
-
-            const idxTitle = findCol(["ten van ban", "tieu de", "van ban", "ten"], 1);
-            const idxLink = findCol(["link", "duong dan", "url", "drive", "xem"], 2);
-            const idxCat = findCol(["danh muc", "loai", "nhom"], 3);
-            const idxDate = findCol(["ngay", "thoi gian"], 4);
-            const idxAuthor = findCol(["nguoi", "giao vien", "to", "don vi"], 5);
-            const idxFile = findCol(["file", "tep"], 6);
-
-            const docs = [];
-            for (let r = 1; r < rows.length; r++) {
-                const cols = rows[r];
-                const title = cols[idxTitle] || "";
-                if (!title) continue;
-
-                const rawLink = cols[idxLink] || "";
-                docs.push({
-                    id: "sheet-" + r,
-                    tenVanBan: title,
-                    linkXem: rawLink.startsWith("http") ? rawLink : CONFIG.DRIVE_FOLDER_URL,
-                    danhMuc: cols[idxCat] || "Khác",
-                    ngayCapNhat: cols[idxDate] || "",
-                    nguoiDang: cols[idxAuthor] || "THPT Lê Duẩn",
-                    tenFile: cols[idxFile] || ""
-                });
-            }
-            return docs.reverse(); // Văn bản mới nhất lên đầu
+          }
         }
 
-        function updateStats() {
-            document.getElementById("statTotalDocs").textContent = allDocuments.length;
+        setUploadStatus('Tải lên thành công! Đang cập nhật lại danh sách văn bản...', 'success');
+        showToast('Đã tải văn bản PDF lên kho dùng chung thành công!', 'success');
 
-            const now = new Date();
-            const currentMonth = now.getMonth() + 1;
-            const currentYear = now.getFullYear();
-            const monthStr = `${String(currentMonth).padStart(2, "0")}/${currentYear}`;
-            document.getElementById("statCurrentMonth").textContent = `Tháng ${monthStr}`;
+        // Xóa form & tự động tải lại danh sách từ Google Sheet
+        uploadForm.reset();
+        clearSelectedFile();
+        setTimeout(() => fetchDocuments(false), 1200);
+      } catch (err) {
+        console.error('Lỗi tải lên:', err);
+        setUploadStatus(`Tải lên thất bại: ${err.message || 'Vui lòng thử lại sau.'}`, 'error');
+        showToast('Có lỗi xảy ra khi tải file lên.', 'error');
+      } finally {
+        uploadSubmitBtn.disabled = false;
+        uploadBtnIcon.className = 'fa-solid fa-paper-plane';
+        uploadBtnText.textContent = 'Tải lên kho dùng chung';
+      }
+    });
 
-            const monthCount = allDocuments.filter(doc => {
-                const d = String(doc.ngayCapNhat || "");
-                return d.includes(monthStr) || d.includes(`/${currentMonth}/${currentYear}`);
-            }).length;
+    // Sự kiện tìm kiếm, lọc và làm mới
+    searchInput.addEventListener('input', renderDocuments);
+    categoryFilter.addEventListener('change', renderDocuments);
+    refreshBtn.addEventListener('click', () => fetchDocuments(true));
 
-            document.getElementById("statMonthDocs").textContent = monthCount;
-        }
-
-        // ==================== HIỂN THỊ BẢNG 3 CỘT ====================
-        function renderDocuments() {
-            const tbody = document.getElementById("docTableBody");
-            const emptyState = document.getElementById("emptyState");
-            const searchTerm = normalizeText(document.getElementById("searchInput").value);
-
-            const filtered = allDocuments.filter(doc => {
-                const matchCat = activeCategory === "Tất cả" || normalizeText(doc.danhMuc) === normalizeText(activeCategory);
-                const matchSearch = !searchTerm ||
-                    normalizeText(doc.tenVanBan).includes(searchTerm) ||
-                    normalizeText(doc.nguoiDang).includes(searchTerm) ||
-                    normalizeText(doc.tenFile).includes(searchTerm);
-                return matchCat && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = "";
-                emptyState.classList.remove("hidden");
-                return;
-            }
-
-            emptyState.classList.add("hidden");
-
-            tbody.innerHTML = filtered.map((doc, idx) => {
-                const badgeClass = getCategoryBadgeClass(doc.danhMuc);
-                const safeTitle = escapeHtml(doc.tenVanBan);
-                const safeCat = escapeHtml(doc.danhMuc || "Khác");
-                const safeDate = escapeHtml(doc.ngayCapNhat || "Mới cập nhật");
-                const safeAuthor = escapeHtml(doc.nguoiDang || "THPT Lê Duẩn");
-                const safeUrl = escapeHtml(doc.linkXem || CONFIG.DRIVE_FOLDER_URL);
-
-                return `
-                    <tr class="hover:bg-blue-50/55 transition-colors group">
-                        <!-- Cột 1: STT -->
-                        <td class="py-4 px-3 sm:px-5 text-center align-middle">
-                            <span class="stt-badge-3d inline-flex items-center justify-center w-9 h-9 rounded-full text-sm font-extrabold text-blue-700">
-                                ${idx + 1}
-                            </span>
-                        </td>
-
-                        <!-- Cột 2: Tên văn bản -->
-                        <td class="py-4 px-3 sm:px-5 align-middle">
-                            <div class="flex items-start gap-3">
-                                <div class="pdf-icon-3d w-10 h-10 rounded-xl text-red-600 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
-                                    <i class="fa-solid fa-file-pdf"></i>
-                                </div>
-                                <div class="min-w-0">
-                                    <div class="font-bold text-slate-800 text-sm sm:text-base leading-snug group-hover:text-blue-700 transition-colors">
-                                        ${safeTitle}
-                                    </div>
-                                    <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">
-                                            ${safeCat}
-                                        </span>
-                                        <span class="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
-                                            <i class="fa-regular fa-user text-emerald-500"></i> ${safeAuthor}
-                                        </span>
-                                        <span class="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
-                                            <i class="fa-regular fa-calendar text-blue-500"></i> ${safeDate}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </td>
-
-                        <!-- Cột 3: Link xem trực tuyến -->
-                        <td class="py-4 px-3 sm:px-5 text-right sm:text-center align-middle">
-                            <div class="inline-flex flex-wrap items-center justify-end sm:justify-center gap-2">
-                                <button type="button" onclick="openPreview('${doc.id}')" class="btn-3d-blue px-3.5 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer">
-                                    <i class="fa-solid fa-eye"></i>
-                                    <span>Xem nhanh</span>
-                                </button>
-                                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn-3d-white px-3 py-2 rounded-xl text-xs font-bold text-slate-700 inline-flex items-center gap-1.5">
-                                    <i class="fa-brands fa-google-drive text-emerald-600"></i>
-                                    <span>Mở Drive</span>
-                                </a>
-                                <button type="button" onclick="copyTextToClipboard('${safeUrl.replace(/'/g, "\\'")}', 'Đã sao chép link văn bản!')" class="btn-3d-white px-3 py-2 rounded-xl text-xs font-bold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer" title="Sao chép link">
-                                    <i class="fa-regular fa-copy text-blue-600"></i>
-                                    <span class="hidden xl:inline">Sao chép link</span>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join("");
-        }
-
-        function getCategoryBadgeClass(cat) {
-            const n = normalizeText(cat);
-            if (n.includes("ke hoach")) return "bg-blue-100 text-blue-700 border border-blue-200";
-            if (n.includes("thong bao")) return "bg-rose-100 text-rose-700 border border-rose-200";
-            if (n.includes("cong van")) return "bg-emerald-100 text-emerald-700 border border-emerald-200";
-            if (n.includes("quy dinh")) return "bg-purple-100 text-purple-700 border border-purple-200";
-            if (n.includes("bieu mau")) return "bg-amber-100 text-amber-800 border border-amber-200";
-            return "bg-slate-100 text-slate-700 border border-slate-200";
-        }
-
-        // ==================== XEM NHANH PDF (TỰ CHUYỂN /view -> /preview) ====================
-        function toGoogleDrivePreviewUrl(url) {
-            if (!url) return "";
-            // Dạng https://drive.google.com/file/d/FILE_ID/view...
-            const matchFile = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-            if (matchFile) {
-                return `https://drive.google.com/file/d/${matchFile[1]}/preview`;
-            }
-            // Dạng https://drive.google.com/open?id=FILE_ID hoặc uc?id=FILE_ID
-            const matchId = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-            if (matchId && url.includes("drive.google.com")) {
-                return `https://drive.google.com/file/d/${matchId[1]}/preview`;
-            }
-            return url.replace(/\/view(\?.*)?$/i, "/preview");
-        }
-function openPreview(url, title) {
-  if (!url) return;
-
-  // Nếu là link OneDrive / SharePoint -> Mở trực tiếp sang tab mới (tránh bị Microsoft chặn iframe)
-  if (url.includes('sharepoint.com') || url.includes('1drv.ms') || url.includes('onedrive.live.com')) {
-    window.open(url, '_blank', 'noopener,noreferrer');
-    return;
-  }
-
-  // Nếu là link Google Drive -> Chuyển sang dạng /preview để xem ngay trong Modal
-  let previewUrl = url;
-  const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-  if (driveMatch && driveMatch[1]) {
-    previewUrl = `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
-  }
-
-  document.getElementById('previewTitle').textContent = title || 'Xem nhanh văn bản';
-  document.getElementById('previewFrame').src = previewUrl;
-  document.getElementById('previewExternalLink').href = url;
-  document.getElementById('previewModal').classList.remove('hidden');
-}
-        // ==================== BỘ LỌC & TÌM KIẾM ====================
-        function initFilterEvents() {
-            document.getElementById("searchInput").addEventListener("input", renderDocuments);
-
-            document.querySelectorAll(".cat-btn").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    document.querySelectorAll(".cat-btn").forEach(b => {
-                        b.className = "cat-btn btn-3d-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 cursor-pointer";
-                    });
-                    btn.className = "cat-btn btn-3d-blue px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white cursor-pointer";
-                    activeCategory = btn.getAttribute("data-cat");
-                    renderDocuments();
-                });
-            });
-        }
-
-        // ==================== TẢI FILE .PDF LÊN GOOGLE DRIVE & GHI SHEET ====================
-        function initUploadEvents() {
-            const dropZone = document.getElementById("dropZone");
-            const fileInput = document.getElementById("pdfFileInput");
-            const clearBtn = document.getElementById("clearFileBtn");
-            const uploadForm = document.getElementById("uploadForm");
-
-            dropZone.addEventListener("click", (e) => {
-                if (e.target.closest("#clearFileBtn")) return;
-                fileInput.click();
-            });
-
-            ["dragenter", "dragover"].forEach(evt => {
-                dropZone.addEventListener(evt, (e) => {
-                    e.preventDefault();
-                    dropZone.classList.add("drag-over");
-                });
-            });
-
-            ["dragleave", "drop"].forEach(evt => {
-                dropZone.addEventListener(evt, (e) => {
-                    e.preventDefault();
-                    dropZone.classList.remove("drag-over");
-                });
-            });
-
-            dropZone.addEventListener("drop", (e) => {
-                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-                    handleSelectedFile(e.dataTransfer.files[0]);
-                }
-            });
-
-            fileInput.addEventListener("change", (e) => {
-                if (e.target.files && e.target.files.length > 0) {
-                    handleSelectedFile(e.target.files[0]);
-                }
-            });
-
-            clearBtn.addEventListener("click", resetSelectedFile);
-            uploadForm.addEventListener("submit", handleUploadSubmit);
-        }
-
-        function handleSelectedFile(file) {
-            const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-            if (!isPdf) {
-                showToast("Chỉ chấp nhận tệp định dạng .PDF! Vui lòng chọn lại.", "error");
-                return;
-            }
-            if (file.size > MAX_PDF_SIZE_BYTES) {
-                showToast("Dung lượng file vượt quá giới hạn 25MB! Vui lòng nén nhỏ file .PDF.", "error");
-                return;
-            }
-
-            selectedPdfFile = file;
-            document.getElementById("selectedFileName").textContent = file.name;
-            document.getElementById("selectedFileSize").textContent = formatFileSize(file.size) + " • PDF hợp lệ";
-            document.getElementById("dropZoneDefault").classList.add("hidden");
-            document.getElementById("dropZoneSelected").classList.remove("hidden");
-
-            const titleInput = document.getElementById("docTitleInput");
-            if (!titleInput.value.trim()) {
-                titleInput.value = file.name.replace(/\.pdf$/i, "").replace(/_+/g, " ").trim();
-            }
-        }
-
-        function resetSelectedFile() {
-            selectedPdfFile = null;
-            document.getElementById("pdfFileInput").value = "";
-            document.getElementById("dropZoneDefault").classList.remove("hidden");
-            document.getElementById("dropZoneSelected").classList.add("hidden");
-        }
-
-        async function handleUploadSubmit(e) {
-            e.preventDefault();
-
-            if (!selectedPdfFile) {
-                showToast("Vui lòng chọn hoặc kéo thả tệp .PDF cần tải lên!", "error");
-                return;
-            }
-
-            const tenVanBan = document.getElementById("docTitleInput").value.trim();
-            const danhMuc = document.getElementById("docCategoryInput").value;
-            const nguoiDang = document.getElementById("docAuthorInput").value.trim() || "Giáo viên THPT Lê Duẩn";
-            const ngayCapNhat = new Date().toLocaleDateString("vi-VN");
-
-            if (!tenVanBan) {
-                showToast("Vui lòng nhập Tên văn bản!", "error");
-                return;
-            }
-
-            // Kiểm tra đã cấu hình APPS_SCRIPT_URL chưa (nếu không chạy trực tiếp trên GAS)
-            if (!isRunningInsideGas() && !CONFIG.APPS_SCRIPT_URL) {
-                showToast("Chức năng tải lên chưa được kích hoạt. Vui lòng liên hệ quản trị viên nhà trường!", "info");
-                return;
-            }
-
-            const submitBtn = document.getElementById("submitUploadBtn");
-            const progressWrap = document.getElementById("uploadProgressWrap");
-            const progressBar = document.getElementById("uploadProgressBar");
-            const progressPercent = document.getElementById("uploadProgressPercent");
-            const progressText = document.getElementById("uploadProgressText");
-
-            submitBtn.disabled = true;
-            submitBtn.classList.add("opacity-70");
-            progressWrap.classList.remove("hidden");
-            setProgress(progressBar, progressPercent, progressText, 25, "Đang đọc và mã hóa tệp .PDF...");
-
-            try {
-                const fileBase64 = await fileToBase64(selectedPdfFile);
-                const payload = {
-                    tenVanBan,
-                    danhMuc,
-                    nguoiDang,
-                    ngayCapNhat,
-                    fileName: selectedPdfFile.name,
-                    fileBase64
-                };
-
-                let result;
-                // Trường hợp 1: Chạy trực tiếp trên Google Apps Script
-                if (isRunningInsideGas()) {
-                    setProgress(progressBar, progressPercent, progressText, 65, "Đang lưu tệp .PDF lên Google Drive & ghi Sheet...");
-                    result = await new Promise((resolve, reject) => {
-                        google.script.run
-                            .withSuccessHandler(resolve)
-                            .withFailureHandler(reject)
-                            .uploadPdfToDriveAndSheet(payload);
-                    });
-                }
-                // Trường hợp 2: Chạy trên GitHub Pages -> gửi POST (text/plain tránh lỗi CORS)
-                else {
-                    setProgress(progressBar, progressPercent, progressText, 65, "Đang tải lên Google Drive qua máy chủ đồng bộ...");
-                    const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
-                        method: "POST",
-                        headers: { "Content-Type": "text/plain;charset=utf-8" },
-                        body: JSON.stringify(payload)
-                    });
-                    result = await res.json();
-                    if (result.status !== "success") {
-                        throw new Error(result.message || "Lỗi xử lý từ Google Apps Script");
-                    }
-                }
-
-                setProgress(progressBar, progressPercent, progressText, 100, "Hoàn tất!");
-                onUploadSuccess(result.linkXem);
-                document.getElementById("uploadForm").reset();
-                resetSelectedFile();
-                await loadFromGoogleSheet(false);
-            } catch (err) {
-                console.error("Lỗi tải lên:", err);
-                showToast("Tải lên thất bại: " + (err.message || "Vui lòng thử lại sau hoặc liên hệ quản trị viên."), "error");
-            } finally {
-                setTimeout(() => {
-                    progressWrap.classList.add("hidden");
-                    progressBar.style.width = "0%";
-                    submitBtn.disabled = false;
-                    submitBtn.classList.remove("opacity-70");
-                }, 700);
-            }
-        }
-
-        function onUploadSuccess(linkXem) {
-            const banner = document.getElementById("uploadSuccessBanner");
-            const titleEl = document.getElementById("uploadSuccessTitle");
-            const linkEl = document.getElementById("uploadSuccessLink");
-            const copyBtn = document.getElementById("copyNewLinkBtn");
-
-            titleEl.textContent = "Đã lưu tệp .PDF lên Google Drive & cập nhật Google Sheet thành công!";
-            linkEl.href = linkXem;
-            linkEl.textContent = linkXem;
-            copyBtn.onclick = () => copyTextToClipboard(linkXem, "Đã sao chép link xem trực tuyến!");
-            banner.classList.remove("hidden");
-
-            showToast("Tải lên Google Drive & lưu Google Sheet thành công!", "success");
-        }
-
-        function setProgress(bar, pctEl, txtEl, val, msg) {
-            bar.style.width = val + "%";
-            pctEl.textContent = val + "%";
-            txtEl.textContent = msg;
-        }
-
-        // ==================== TIỆN ÍCH CHUNG & HIỆU ỨNG 3D ====================
-        function init3DTiltEffect() {
-            document.querySelectorAll(".stat-card-3d").forEach(card => {
-                card.addEventListener("mousemove", (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const rx = ((y - rect.height / 2) / (rect.height / 2)) * -7;
-                    const ry = ((x - rect.width / 2) / (rect.width / 2)) * 7;
-                    card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02, 1.02, 1.02)`;
-                });
-                card.addEventListener("mouseleave", () => {
-                    card.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
-                });
-            });
-        }
-
-        function copyTextToClipboard(text, successMsg) {
-            try {
-                const ta = document.createElement("textarea");
-                ta.value = text;
-                ta.style.position = "fixed";
-                ta.style.opacity = "0";
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand("copy");
-                document.body.removeChild(ta);
-                showToast(successMsg || "Đã sao chép!", "success");
-            } catch (e) {
-                showToast("Không thể sao chép tự động. Vui lòng sao chép thủ công.", "error");
-            }
-        }
-
-        function openModal(id) {
-            const el = document.getElementById(id);
-            el.classList.remove("hidden");
-            el.classList.add("flex");
-        }
-
-        function closeModal(id) {
-            const el = document.getElementById(id);
-            el.classList.add("hidden");
-            el.classList.remove("flex");
-            if (id === "previewModal") {
-                document.getElementById("previewIframe").src = "about:blank";
-            }
-        }
-
-        function showToast(message, type = "info") {
-            const container = document.getElementById("toastContainer");
-            const toast = document.createElement("div");
-            const styles = {
-                success: "bg-emerald-600 text-white",
-                error: "bg-red-600 text-white",
-                info: "bg-blue-600 text-white"
-            };
-            const icons = {
-                success: "fa-circle-check",
-                error: "fa-circle-exclamation",
-                info: "fa-circle-info"
-            };
-            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold transform transition-all duration-300 translate-y-4 opacity-0 ${styles[type] || styles.info}`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i><span>${escapeHtml(message)}</span>`;
-            container.appendChild(toast);
-            requestAnimationFrame(() => toast.classList.remove("translate-y-4", "opacity-0"));
-            setTimeout(() => {
-                toast.classList.add("translate-y-4", "opacity-0");
-                setTimeout(() => toast.remove(), 300);
-            }, 3800);
-        }
-
-        function normalizeText(str) {
-            return String(str || "")
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .replace(/đ/g, "d")
-                .trim();
-        }
-
-        function formatFileSize(bytes) {
-            if (bytes < 1024) return bytes + " B";
-            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-            return (bytes / (1024 * 1024)).toFixed(2) + " MB";
-        }
-
-        function fileToBase64(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result.split(",")[1]);
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-        }
-
-        function escapeHtml(str) {
-            return String(str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
-    </script>
+    // Khởi chạy khi tải trang
+    window.addEventListener('DOMContentLoaded', () => {
+      fetchDocuments(false);
+    });
+  </script>
 </body>
 </html>
